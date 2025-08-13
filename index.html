@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Royal Classes</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;700&display=swap');
+
+        /* Custom Fonts */
+        .font-royal { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+
+        /* Custom Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes borderGlow { 0%, 100% { box-shadow: 0 0 0px 0px rgba(255, 215, 0, 0.5); } 50% { box-shadow: 0 0 15px 3px rgba(255, 215, 0, 0.7); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-slide-in { animation: slideIn 0.8s ease-out forwards; }
+        .animate-slide-in-delay { animation: slideIn 0.8s ease-out 0.2s forwards; opacity: 0; }
+        .animate-fade-in-delay { animation: fadeIn 0.8s ease-out 0.4s forwards; opacity: 0; }
+        .hover-border-glow:hover { animation: borderGlow 1.5s infinite; }
+        .section-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .section-reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #1a202c; }
+        ::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #718096; }
+
+        /* Smooth Scroll Behavior */
+        html { scroll-behavior: smooth; }
+
+        /* Custom chatbox styling */
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #374151;
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .message-bubble {
+            max-width: 80%;
+            padding: 0.75rem 1.25rem;
+            border-radius: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .user-message {
+            background-color: #2563eb;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .ai-message {
+            background-color: #374151;
+            color: #d1d5db;
+            margin-right: auto;
+            border-bottom-left-radius: 0.5rem;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #4b5563;
+            background-color: #1f2937;
+        }
+        .chat-input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 2rem;
+            background-color: #4b5563;
+            border: none;
+            color: white;
+            transition: all 0.2s;
+        }
+        .chat-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.4);
+            background-color: #374151;
+        }
+        .send-btn {
+            margin-left: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            background-color: #FFD700;
+            color: #1f2937;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .send-btn:hover {
+            background-color: #e5b900;
+        }
+        .loading-dots {
+            display: flex;
+            align-items: center;
+        }
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background-color: #d1d5db;
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 transition-colors duration-500 font-sans">
+
+    <!-- Header with Navigation Menu -->
+    <header class="bg-gray-800 text-yellow-500 p-4 sticky top-0 z-50 shadow-lg transition-colors duration-500">
+        <nav class="container mx-auto flex justify-between items-center flex-wrap">
+            <a href="#home" class="text-3xl font-bold font-royal">The Royal Classes</a>
+            <ul class="flex space-x-4 sm:space-x-8 mt-2 sm:mt-0">
+                <li><a href="#home" class="text-lg hover:text-white transition-colors duration-300">Home</a></li>
+                <li><a href="#courses" class="text-lg hover:text-white transition-colors duration-300">Courses</a></li>
+                <li><a href="#enroll" class="text-lg hover:text-white transition-colors duration-300">Enroll</a></li>
+                <li><a href="#about" class="text-lg hover:text-white transition-colors duration-300">About Us</a></li>
+                <li><a href="#contact" class="text-lg hover:text-white transition-colors duration-300">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content area, organized into sections -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Page Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center text-center py-20">
+            <div class="bg-gray-800 bg-gradient-to-br from-gray-900 to-gray-800 p-8 sm:p-12 rounded-3xl shadow-2xl max-w-4xl border-2 border-yellow-500 animate-fade-in transition-all duration-500">
+                <h2 class="text-4xl sm:text-6xl font-royal font-extrabold text-white mb-4 leading-tight animate-slide-in">Empowering Young Minds with Excellence</h2>
+                <p class="text-base sm:text-xl text-gray-300 mb-6 max-w-2xl mx-auto animate-slide-in-delay">
+                    Your trusted coaching center for academic excellence. We offer comprehensive tuition for all subjects from 5th to 12th grade.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-8 mb-8 animate-fade-in-delay">
+                    <p class="text-lg sm:text-2xl font-bold bg-yellow-500 text-gray-900 px-6 py-3 rounded-full shadow-lg">
+                        Regular Tuition: <span class="font-royal">₹2000</span>
+                    </p>
+                    <p class="text-lg sm:text-2xl font-bold bg-gray-700 text-white px-6 py-3 rounded-full shadow-lg">
+                        Excel Training: <span class="font-royal">₹3000</span>
+                    </p>
+                </div>
+                <div class="space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#enroll" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 sm:py-4 px-8 sm:px-10 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl text-lg sm:text-xl">
+                        Enroll Today
+                    </a>
+                    <a href="#courses" class="inline-block border-2 border-yellow-500 text-yellow-500 font-bold py-3 sm:py-4 px-8 sm:px-10 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-yellow-500 hover:text-gray-900 text-lg sm:text-xl">
+                        Explore Courses
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Page Section -->
+        <section id="courses" class="py-20 section-reveal">
+            <h2 class="text-4xl sm:text-5xl font-royal font-bold text-center mb-12 animate-fade-in">Our Courses</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Regular Tuition Card -->
+                <div id="regular-card" class="bg-gray-800 p-8 rounded-3xl shadow-xl border-t-4 border-yellow-500 transition-all duration-300 hover:shadow-2xl transform hover:scale-105 hover-border-glow">
+                    <h3 class="text-3xl font-royal font-semibold text-white mb-4">Regular Tuition</h3>
+                    <p class="text-gray-300 mb-4">
+                        Expert coaching for all core subjects from classes 5th to 12th.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2 mb-6">
+                        <li>Mathematics</li>
+                        <li>Science (Physics, Chemistry, Biology)</li>
+                        <li>Social Studies</li>
+                        <li>English & Grammar</li>
+                    </ul>
+                    <div class="text-xl font-bold text-yellow-500 mb-4">
+                        Fee: ₹2000 per student
+                    </div>
+                    <a href="#enroll" class="course-btn inline-block font-bold py-3 px-8 rounded-full transition-colors duration-300 bg-gray-700 text-white hover:bg-yellow-500 hover:text-gray-900" data-course="Regular Tuition Subjects">
+                        Select Regular Tuition
+                    </a>
+                </div>
+
+                <!-- Excel Training Card -->
+                <div id="excel-card" class="bg-gray-800 p-8 rounded-3xl shadow-xl border-t-4 border-yellow-500 transition-all duration-300 hover:shadow-2xl transform hover:scale-105 hover-border-glow">
+                    <h3 class="text-3xl font-royal font-semibold text-white mb-4">Excel Training</h3>
+                    <p class="text-gray-300 mb-4">
+                        Master Microsoft Excel with our intensive 15-day training course.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2 mb-6">
+                        <li>Formulas & Functions</li>
+                        <li>Data Visualization</li>
+                        <li>Pivot Tables & Analysis</li>
+                        <li>VBA Basics</li>
+                    </ul>
+                    <div class="text-xl font-bold text-yellow-500 mb-4">
+                        Fee: ₹3000 for 15 days
+                    </div>
+                    <a href="#enroll" class="course-btn inline-block font-bold py-3 px-8 rounded-full transition-colors duration-300 bg-gray-700 text-white hover:bg-yellow-500 hover:text-gray-900" data-course="Excel Training">
+                        Select Excel Training
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enrollment Form Section -->
+        <section id="enroll" class="py-20 section-reveal">
+            <h2 class="text-4xl sm:text-5xl font-royal font-bold text-center mb-12 animate-fade-in">Enroll Now</h2>
+            <div id="form-container" class="bg-gray-800 p-8 sm:p-10 rounded-3xl shadow-2xl max-w-2xl mx-auto border-2 border-yellow-500">
+                <form id="enrollment-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-gray-300 mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-xl bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-yellow-500 transition-colors" required />
+                    </div>
+                    <div>
+                        <label for="studentClass" class="block text-gray-300 mb-2">Class (e.g., 10th)</label>
+                        <input type="text" id="studentClass" name="studentClass" class="w-full p-3 rounded-xl bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-yellow-500 transition-colors" required />
+                    </div>
+                    <div>
+                        <label for="subjects" class="block text-gray-300 mb-2">Selected Subjects</label>
+                        <input type="text" id="subjects" name="subjects" class="w-full p-3 rounded-xl bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-yellow-500 transition-colors" placeholder="e.g., Math, Science" required readonly />
+                    </div>
+                    <div>
+                        <label for="contact" class="block text-gray-300 mb-2">Contact Number</label>
+                        <input type="tel" id="contact" name="contact" class="w-full p-3 rounded-xl bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-yellow-500 transition-colors" required />
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-xl bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-yellow-500 transition-colors" required />
+                    </div>
+                    <p class="text-gray-400 text-sm italic">
+                        *Payment instructions will be sent to your email after you submit this form.
+                    </p>
+                    <button type="submit" id="submit-btn" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl text-lg sm:text-xl">
+                        Submit Enrollment
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Us Page Section -->
+        <section id="about" class="py-20 section-reveal">
+            <h2 class="text-4xl sm:text-5xl font-royal font-bold text-center mb-12 animate-fade-in">About Us</h2>
+            <div class="bg-gray-800 p-8 sm:p-10 rounded-3xl shadow-2xl max-w-3xl mx-auto text-center border-2 border-yellow-500">
+                <p class="text-base sm:text-lg text-gray-300">
+                    The Royal Classes was founded with a mission to provide high-quality education and academic support to students. Our dedicated team of experienced educators is committed to fostering a love for learning and helping every student achieve their full potential. We believe in building a strong foundation and instilling the confidence needed for success in their academic and future careers.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Page Section -->
+        <section id="contact" class="py-20 section-reveal">
+            <h2 class="text-4xl sm:text-5xl font-royal font-bold text-center mb-12 animate-fade-in">Contact Us</h2>
+            <div class="grid lg:grid-cols-3 gap-10 bg-gray-800 p-8 sm:p-10 rounded-3xl shadow-2xl border-2 border-yellow-500">
+                <!-- Teacher Information -->
+                <div class="lg:col-span-1 space-y-8">
+                    <h3 class="text-3xl font-royal font-bold text-white mb-4">Our Teachers</h3>
+                    <!-- Teacher 1 -->
+                    <div class="bg-gray-700 p-6 rounded-2xl border border-gray-600">
+                        <div class="flex items-center space-x-4 mb-2">
+                            <span class="text-yellow-500">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zM6 18a2 2 0 01-2-2v-1a4 4 0 014-4h4a4 4 0 014 4v1a2 2 0 01-2 2H6z" />
+                                </svg>
+                            </span>
+                            <h4 class="text-xl font-semibold text-white">Vijay Jangid</h4>
+                        </div>
+                        <p class="text-gray-400 mb-2">Specializes in: <span class="text-white font-medium">Excel</span></p>
+                        <div class="flex items-center space-x-2">
+                            <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.293 1.442a.999.999 0 00-.487.668l.944 3.146a1 1 0 001.077 1.161l4.981-1.66a1 1 0 001.077-1.161l.944-3.146a.999.999 0 00-.487-.668l-2.293-1.442a1 1 0 01-.502-1.21l1.498-4.493A1 1 0 0118.72 3H21a2 2 0 012 2v14a2 2 0 01-2 2H3a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                            </svg>
+                            <a href="tel:9660327190" class="text-gray-300 hover:text-white transition-colors">9660-327190</a>
+                        </div>
+                    </div>
+                    <!-- Teacher 2 -->
+                    <div class="bg-gray-700 p-6 rounded-2xl border border-gray-600">
+                        <div class="flex items-center space-x-4 mb-2">
+                            <span class="text-yellow-500">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zM6 18a2 2 0 01-2-2v-1a4 4 0 014-4h4a4 4 0 014 4v1a2 2 0 01-2 2H6z" />
+                                </svg>
+                            </span>
+                            <h4 class="text-xl font-semibold text-white">Mohit Bugdia</h4>
+                        </div>
+                        <p class="text-gray-400 mb-2">Specializes in: <span class="text-white font-medium">All Subjects</span></p>
+                        <div class="flex items-center space-x-2">
+                            <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.293 1.442a.999.999 0 00-.487.668l.944 3.146a1 1 0 001.077 1.161l4.981-1.66a1 1 0 001.077-1.161l.944-3.146a.999.999 0 00-.487-.668l-2.293-1.442a1 1 0 01-.502-1.21l1.498-4.493A1 1 0 0118.72 3H21a2 2 0 012 2v14a2 2 0 01-2 2H3a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                            </svg>
+                            <a href="tel:8440993357" class="text-gray-300 hover:text-white transition-colors">8440993357</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Contact Info & Map -->
+                <div class="lg:col-span-2 space-y-6">
+                    <h3 class="text-3xl font-royal font-bold text-white mb-4">Get in Touch</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="flex items-start space-x-4">
+                            <svg class="h-8 w-8 text-yellow-500 flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white">Address</h4>
+                                <p class="text-gray-300">9 Ajmer road, Jamuna Dairy Sodala Jaipur</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <svg class="h-8 w-8 text-yellow-500 flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-9 13h9a2 2 0 002-2V7a2 2 0 00-2-2H3a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white">Email</h4>
+                                <p class="text-gray-300"><a href="mailto:vijayjangidjpr2015@gmail.com" class="hover:text-white">vijayjangidjpr2015@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-96 rounded-3xl overflow-hidden shadow-lg border border-gray-600">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.390731046777!2d75.76174097486842!3d26.852230161474246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db4a5b51b033f%3A0x86134a4131560935!2s9%2C%20Ajmer%20Rd%2C%20Sodala%2C%20Jaipur%2C%20Rajasthan%20302006!5e0!3m2!1sen!2sin!4v1717255152847!5m2!1sen!2sin"
+                            width="100%"
+                            height="100%"
+                            style="border: 0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini Chatbot Section -->
+        <section id="gemini-chat" class="py-20 section-reveal">
+            <h2 class="text-4xl sm:text-5xl font-royal font-bold text-center mb-12 animate-fade-in">Ask Our Chatbot</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="chat-container bg-gray-800 shadow-2xl">
+                    <!-- Chat messages display area -->
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message-bubble ai-message">
+                            Hello! I'm your virtual assistant for The Royal Classes. I can answer questions about our courses, fees, and contact information.
+                        </div>
+                    </div>
+                    
+                    <!-- Chat input area -->
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" class="chat-input" placeholder="Type your message..." />
+                        <button id="send-btn" class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-500 py-6 text-center border-t border-gray-700 transition-colors duration-500">
+        <p>&copy; 2025 The Royal Classes. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Get references to elements for interaction
+        const body = document.body;
+        const regularCard = document.getElementById('regular-card');
+        const excelCard = document.getElementById('excel-card');
+        const subjectInput = document.getElementById('subjects');
+        const formContainer = document.getElementById('form-container');
+        const enrollmentForm = document.getElementById('enrollment-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Chatbot elements
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        
+        let chatHistory = [];
+
+        // Function to extract content from the webpage
+        function getPageContent() {
+            const homeContent = document.querySelector('#home p').textContent.trim();
+            const regularCourses = document.querySelector('#regular-card h3').textContent.trim() + ": " + document.querySelector('#regular-card p').textContent.trim() + " Subjects: " + Array.from(document.querySelectorAll('#regular-card li')).map(li => li.textContent.trim()).join(', ') + " Fee: " + document.querySelector('#regular-card .text-xl').textContent.trim();
+            const excelCourses = document.querySelector('#excel-card h3').textContent.trim() + ": " + document.querySelector('#excel-card p').textContent.trim() + " Subjects: " + Array.from(document.querySelectorAll('#excel-card li')).map(li => li.textContent.trim()).join(', ') + " Fee: " + document.querySelector('#excel-card .text-xl').textContent.trim();
+            const aboutUs = document.querySelector('#about p').textContent.trim();
+            const contactInfo = `Address: ${document.querySelector('#contact h4:first-of-type + p').textContent.trim()}, Email: ${document.querySelector('#contact h4:last-of-type + p a').textContent.trim()}, Teachers: Vijay Jangid (Specializes in Excel, Contact: ${document.querySelector('#contact .bg-gray-700 a[href^="tel"]').textContent.trim()}), Mohit Bugdia (Specializes in All Subjects, Contact: ${document.querySelector('#contact .bg-gray-700:last-of-type a[href^="tel"]').textContent.trim()})`;
+            
+            return `
+                You are a helpful chatbot for "The Royal Classes" coaching center. Your task is to answer user questions based *only* on the information provided below. If the user asks about something not in this information, politely state that you can't help with that.
+
+                ---
+                Website Information:
+                **Home:** ${homeContent}
+                
+                **Courses:**
+                - ${regularCourses}
+                - ${excelCourses}
+                
+                **About Us:** ${aboutUs}
+                
+                **Contact:** ${contactInfo}
+                ---
+            `;
+        }
+
+        // Initialize chat history with the system prompt
+        chatHistory = [{ role: "user", parts: [{ text: getPageContent() }] }, { role: "model", parts: [{ text: "Hello! I'm your virtual assistant for The Royal Classes. I can answer questions about our courses, fees, and contact information." }] }];
+
+        // Function to handle course card selection
+        function selectCourse(cardId, courseName) {
+            // Remove selection border from all cards
+            document.querySelectorAll('.course-btn').forEach(btn => {
+                btn.classList.remove('bg-yellow-500', 'text-gray-900', 'hover:bg-yellow-600');
+                btn.classList.add('bg-gray-700', 'text-white', 'hover:bg-yellow-500');
+            });
+            
+            // Add selected style to the current card's button
+            const selectedBtn = document.querySelector(`.course-btn[data-course="${courseName}"]`);
+            if (selectedBtn) {
+                selectedBtn.classList.remove('bg-gray-700', 'text-white', 'hover:bg-yellow-500');
+                selectedBtn.classList.add('bg-yellow-500', 'text-gray-900', 'hover:bg-yellow-600');
+            }
+
+            subjectInput.value = courseName;
+        }
+
+        // Event listeners for course card clicks
+        regularCard.addEventListener('click', () => selectCourse('regular-card', 'Regular Tuition Subjects'));
+        excelCard.addEventListener('click', () => selectCourse('excel-card', 'Excel Training'));
+
+        // Intersection Observer for section animations
+        const sections = document.querySelectorAll('.section-reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Function to convert PCM audio data to a WAV Blob
+        const pcmToWav = (pcmData, sampleRate) => {
+            const numSamples = pcmData.length;
+            const buffer = new ArrayBuffer(44 + numSamples * 2);
+            const view = new DataView(buffer);
+
+            let offset = 0;
+            // Write WAV file header
+            const writeString = (str) => {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            };
+            const writeUint32 = (data) => {
+                view.setUint32(offset, data, true);
+                offset += 4;
+            };
+            const writeUint16 = (data) => {
+                view.setUint16(offset, data, true);
+                offset += 2;
+            };
+            
+            writeString('RIFF'); offset += 4;
+            writeUint32(36 + numSamples * 2);
+            writeString('WAVE'); offset += 4;
+            writeString('fmt '); offset += 4;
+            writeUint32(16);
+            writeUint16(1); // PCM format
+            writeUint16(1); // 1 channel
+            writeUint32(sampleRate);
+            writeUint32(sampleRate * 2); // Byte rate
+            writeUint16(2); // Block align
+            writeUint16(16); // Bits per sample
+            writeString('data'); offset += 4;
+            writeUint32(numSamples * 2);
+
+            // Write PCM data
+            for (let i = 0; i < numSamples; i++) {
+                view.setInt16(offset + i * 2, pcmData[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        };
+
+        // Function to convert base64 to ArrayBuffer
+        const base64ToArrayBuffer = (base64) => {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        };
+
+        // Function to call Gemini TTS API
+        async function getTtsAudio(text, voiceName) {
+            const apiKey = "";
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: text }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: voiceName }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            try {
+                let response;
+                let retries = 0;
+                while (retries < 5) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.status === 401) {
+                         console.error("TTS API request failed: Unauthorized (401). Please check your API key.");
+                         throw new Error("TTS API request failed: Unauthorized (401).");
+                    }
+                    if (response.status !== 429) break;
+                    retries++;
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, retries) * 1000));
+                }
+                
+                if (!response.ok) {
+                    const errorBody = await response.text();
+                    console.error(`TTS API request failed with status ${response.status}: ${errorBody}`);
+                    throw new Error(`TTS API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (!audioData || !mimeType) {
+                    throw new Error('TTS response missing audio data');
+                }
+                
+                const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                const pcmData = base64ToArrayBuffer(audioData);
+                const pcm16 = new Int16Array(pcmData);
+                const wavBlob = pcmToWav(pcm16, sampleRate);
+                return URL.createObjectURL(wavBlob);
+
+            } catch (error) {
+                console.error("Error fetching TTS audio:", error);
+                return null;
+            }
+        }
+
+        // Form Submission Logic
+        enrollmentForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(enrollmentForm);
+            const studentName = formData.get('name');
+            const formUrl = "https://script.google.com/macros/s/AKfycbywxdSgGA8fo_7GoNQ-Wm3-KeWBemOf3-f9aHyicM3MLRDGOswt5n4NMr8wjTVncttpCA/exec";
+            
+            try {
+                // Submit form data
+                const response = await fetch(formUrl, {
+                    method: 'POST',
+                    mode: 'no-cors', // Use no-cors for cross-origin submissions
+                    body: formData
+                });
+
+                // Display success message and audio button
+                formContainer.innerHTML = `
+                    <div class="text-center p-8">
+                        <h3 class="text-3xl font-royal text-green-500 font-bold mb-4">Thank You, ${studentName}!</h3>
+                        <p class="text-gray-300 mb-6">Your enrollment form has been submitted. We will contact you soon!</p>
+                        <button id="play-audio-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-colors duration-300">
+                            Hear a welcome message ✨
+                        </button>
+                        <audio id="welcome-audio" class="hidden"></audio>
+                    </div>
+                `;
+
+                // Add event listener to the new audio button
+                const playAudioBtn = document.getElementById('play-audio-btn');
+                const welcomeAudio = document.getElementById('welcome-audio');
+
+                playAudioBtn.addEventListener('click', async () => {
+                    playAudioBtn.textContent = 'Generating Audio...';
+                    playAudioBtn.disabled = true;
+
+                    const audioUrl = await getTtsAudio(`Say cheerfully: Hello ${studentName}! We are so excited to have you join The Royal Classes. We can't wait to help you achieve your academic goals. A teacher will be in touch with you shortly.`, 'Puck');
+                    
+                    if (audioUrl) {
+                        welcomeAudio.src = audioUrl;
+                        welcomeAudio.play();
+                        playAudioBtn.textContent = 'Playing...';
+                        welcomeAudio.onended = () => {
+                            playAudioBtn.textContent = 'Play Again';
+                            playAudioBtn.disabled = false;
+                        };
+                    } else {
+                        playAudioBtn.textContent = 'Error generating audio';
+                        playAudioBtn.disabled = false;
+                    }
+                });
+
+            } catch (error) {
+                console.error('Submission failed:', error);
+                // In a real app, you might display an error message here
+                const errorDiv = document.createElement('div');
+                errorDiv.className = "text-center p-8";
+                errorDiv.innerHTML = `<h3 class="text-3xl font-royal text-red-500 font-bold mb-4">Error!</h3><p class="text-gray-300">An error occurred. Please try again later.</p>`;
+                formContainer.innerHTML = '';
+                formContainer.appendChild(errorDiv);
+            }
+        });
+
+        // Function to create a message bubble in the chat
+        function createMessage(text, role) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-bubble ${role === 'user' ? 'user-message' : 'ai-message'}`;
+            messageDiv.innerHTML = marked.parse(text);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Function to add a loading indicator
+        function showLoading() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loading-indicator';
+            loadingDiv.className = 'message-bubble ai-message loading-dots';
+            loadingDiv.innerHTML = '<span></span><span></span><span></span>';
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Function to remove the loading indicator
+        function hideLoading() {
+            const loadingDiv = document.getElementById('loading-indicator');
+            if (loadingDiv) {
+                loadingDiv.remove();
+            }
+        }
+
+        // Function to call the Gemini API for chat
+        async function sendChat(prompt) {
+            if (!prompt.trim()) return;
+            
+            const apiKey = "";
+            
+            // Add user message to UI and history
+            createMessage(prompt, 'user');
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+            chatInput.value = '';
+
+            // Show loading indicator
+            showLoading();
+
+            const payload = { contents: chatHistory };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                let response;
+                let retries = 0;
+                while (retries < 5) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    // Check for 401 error specifically
+                    if (response.status === 401) {
+                         hideLoading();
+                         createMessage("Sorry, I can't connect to my AI brain right now. Please check your API key.", 'ai');
+                         console.error("API request failed with status 401: Unauthorized. Please check your API key.");
+                         return; // Stop execution
+                    }
+                    if (response.status !== 429) break;
+                    retries++;
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, retries) * 1000));
+                }
+                
+                // Add detailed error logging here
+                if (!response.ok) {
+                    const errorBody = await response.text();
+                    console.error(`API request failed with status ${response.status}: ${errorBody}`);
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const botResponse = result.candidates[0].content.parts[0].text;
+                    hideLoading();
+                    createMessage(botResponse, 'ai');
+                    chatHistory.push({ role: "model", parts: [{ text: botResponse }] });
+                } else {
+                    hideLoading();
+                    createMessage("Sorry, I couldn't get a response. Please try again.", 'ai');
+                }
+            } catch (error) {
+                console.error("Error during chat:", error);
+                hideLoading();
+                createMessage("An error occurred. Please try again later.", 'ai');
+            }
+        }
+
+        // Event listeners for chatbot
+        sendBtn.addEventListener('click', () => sendChat(chatInput.value));
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendChat(chatInput.value);
+            }
+        });
+
+        // Markdown parser
+        const marked = {
+            parse: function(markdown) {
+                let html = markdown
+                    .replace(/^###\s(.*)$/gm, '<h4>$1</h4>')
+                    .replace(/^##\s(.*)$/gm, '<h3>$1</h3>')
+                    .replace(/^#\s(.*)$/gm, '<h2>$1</h2>')
+                    .replace(/^\*\s(.*)$/gm, '<li>$1</li>')
+                    .replace(/^\s*\-\s(.*)$/gm, '<li>$1</li>') // Support for bullet points
+                    .replace(/^\d\.\s(.*)$/gm, '<li>$1</li>')
+                    .replace(/^(?!<h|<p|<ul|<ol|<li)(.+)$/gm, '<p>$1</p>');
+                
+                // Wrap list items in ul/ol tags
+                html = html.replace(/(<li>.*<\/li>(\s*))+/g, '<ul>$&</ul>');
+                
+                return html;
+            }
+        };
+
+    </script>
+</body>
+</html>
